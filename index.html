@@ -3,36 +3,94 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Rock Paper Scissors game</title>
+  <title>Rock Paper Scissors</title>
+
   <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
-  <p class="gamename">Rock Paper Scissors Game</p>
 
-  <button onclick="playgame('Rock');" class="play-button">
-    <img src="gallery/rock.png" class="play-icon">
-  </button>
+<div class="game-container">
 
-  <button onclick="playgame('Paper');" class="play-button">
-    <img src="gallery/paper.png" class="play-icon">
-  </button>
+  <!-- Header -->
+  <header>
+    <h1 class="gamename">Rock Paper Scissors Game</h1>
+    <p class="subtitle">
+      Challenge the computer and test your luck.
+    </p>
+  </header>
 
-  <button onclick="playgame('Scissors');" class="play-button">
-    <img src="gallery/scissors.png" class="play-icon">
-  </button>
+  <!-- Game Buttons -->
+  <section class="choices">
 
-  <!-- this code fetch points from javascript and display them in the browser. -->
-  <p class="js-points" class="results"><!--Display here--></p>
+    <button onclick="playgame('Rock');" class="play-button">
+      <img src="gallery/rock.png" class="play-icon" alt="Rock">
+    </button>
 
-  <button onclick="resetScore();" class="reset-score">
-    Reset Score
-  </button>
+    <button onclick="playgame('Paper');" class="play-button">
+      <img src="gallery/paper.png" class="play-icon" alt="Paper">
+    </button>
 
-  <button class="auto-play js-change" onclick="autoPlay();">
-    Auto Play
-  </button>
+    <button onclick="playgame('Scissors');" class="play-button">
+      <img src="gallery/scissors.png" class="play-icon" alt="Scissors">
+    </button>
 
-  <script src="script.js"></script>
+  </section>
+
+  <!-- Result -->
+  <section class="result-card">
+
+    <h3>Match Result</h3>
+
+    <p class="js-points results">
+      Choose your move to begin!
+    </p>
+
+  </section>
+
+  <!-- Scoreboard -->
+  <section class="score">
+
+    <div class="score-card">
+      <h4>Wins</h4>
+      <span class="js-wins win">0</span>
+    </div>
+
+    <div class="score-card">
+      <h4>Losses</h4>
+      <span class="js-losses loss">0</span>
+    </div>
+
+    <div class="score-card">
+      <h4>Ties</h4>
+      <span class="js-ties tie">0</span>
+    </div>
+
+  </section>
+
+  <!-- Controls -->
+  <section class="controls">
+
+    <button class="auto-play js-change" onclick="autoPlay();">
+      Auto Play
+    </button>
+
+    <button onclick="resetScore();" class="reset-score">
+      Reset Score
+    </button>
+
+  </section>
+
+  <div id="intro-modal" class="modal-overlay">
+    <div class="modal-box">
+      <p>Click Rock, Paper or Scissors to start the game.</p>
+      <button id="intro-ok" class="modal-ok">OK</button>
+    </div>
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+
 </body>
 </html>

@@ -1,115 +1,251 @@
- // Initialize score from localStorage where when the page is refreshed, the score will stay the same until the reset score button is clicked
- 
- let score = JSON.parse(localStorage.getItem('score')) || { wins: 0, losses: 0, ties: 0 };
+// =======================================
+// ROCK PAPER SCISSORS GAME
+// =======================================
 
- // Display the current score when the page is loaded
- updateScoreDisplay();
+// Load score from Local Storage
+let score = JSON.parse(localStorage.getItem('score')) || {
+  wins: 0,
+  losses: 0,
+  ties: 0
+};
 
-//  this function uses setTimeout property to auto play the game
+// Display score when page loads
+updateScoreDisplay();
+
+// =======================================
+// AUTO PLAY
+// =======================================
+
 let isAutoPlaying = false;
-let intervalId; 
-function autoPlay(){
-  if (!isAutoPlaying){
-    intervalId = setInterval(function(){
-      const playerMove = pickComputerMove();
-      playgame(playerMove);
-    }, 2000);
-    isAutoPlaying = true;
-  }else{
-    // we use clearinterval to sstop the auto play game
-    clearInterval(intervalId);
-    isAutoPlaying = false;
-  }
-  
+let intervalId;
+
+function autoPlay() {
+
   const buttonElement = document.querySelector('.js-change');
 
-  if (buttonElement.innerHTML === 'Auto Play'){
-    buttonElement.innerHTML = 'Auto Play';
-    buttonElement.classList.add('is-Playing')
+  if (!isAutoPlaying) {
+
+    intervalId = setInterval(() => {
+
+      const playerMove = pickComputerMove();
+      playgame(playerMove);
+
+    }, 2000);
+
+    isAutoPlaying = true;
+
+    buttonElement.innerHTML = " Stop Auto Play";
+    buttonElement.classList.add("is-playing");
+
   } else {
-    buttonElement.innerHTML = 'Stop Playing';
-    buttonElement.classList.remove('is-Playing');
+
+    clearInterval(intervalId);
+
+    isAutoPlaying = false;
+
+    buttonElement.innerHTML = " Auto Play";
+    buttonElement.classList.remove("is-playing");
+
   }
+
 }
 
-// playing game with keyboard, where p = paper, S = scissors and R = Rock.
-document.body.addEventListener('keydown',(event) =>{
+// =======================================
+// KEYBOARD SHORTCUTS
+// =======================================
+
+document.body.addEventListener('keydown', (event) => {
+
   if (event.key === 'r') {
     playgame('Rock');
-  } else if (event.key === 'p'){
+  }
+
+  if (event.key === 'p') {
     playgame('Paper');
-  } else if (event.key === 's'){
+  }
+
+  if (event.key === 's') {
     playgame('Scissors');
   }
+
 });
 
- // This is the playgame function which takes the player move as an argument.
- function playgame(playerMove) {
-   const computerMove = pickComputerMove();
-   const result = getResult(playerMove, computerMove);
+// =======================================
+// PLAY GAME
+// =======================================
 
-   // Update score based on the result
-   if (result === 'You Win') {
-     score.wins += 1;
-   } else if (result === 'You lose') {
-     score.losses += 1;
-   } else if (result === 'Tie') {
-     score.ties += 1;
-   }
+function playgame(playerMove) {
 
-   // Update localStorage and display the result
-   localStorage.setItem('score', JSON.stringify(score));
-   updateScoreDisplay(playerMove, computerMove, result);
- }
+  const computerMove = pickComputerMove();
 
- // Function to pick the computer's move randomly
- function pickComputerMove() {
-   const randomNumber = Math.random();  
-   if (randomNumber < 1 / 3) return 'Rock';
-   if (randomNumber < 2 / 3) return 'Paper';
-   return 'Scissors';
- }
+  const result = getResult(playerMove, computerMove);
 
- // Function to determine the result of the game
- function getResult(playerMove, computerMove) {
-   if (playerMove === computerMove) return 'Tie';
-   if (
-     (playerMove === 'Rock' && computerMove === 'Scissors') ||
-     (playerMove === 'Paper' && computerMove === 'Rock') ||
-     (playerMove === 'Scissors' && computerMove === 'Paper')
-   ) {
-     return 'You Win';
-   }
-   return 'You lose';
- }
+  if (result === 'You Win') {
 
- // Function to update the score display on the page
- function updateScoreDisplay(playerMove = '', computerMove = '', result = '') {
-  document.querySelector('.js-points').innerHTML = 
-  `
-    ${playerMove && computerMove ? `
-      You picked 
-      <img src="gallery/${playerMove}.png" width="100" height="80"/>
+    score.wins++;
 
-       
-      <img src="gallery/${computerMove}.png" width="110" height="80"/> Computer picked
-      <br><br>
-      Final Results: ${result}.<br><br>
-  `: ''
-    }
+  } else if (result === 'You lose') {
 
-    Wins: ${score.wins}, 
-    Losses: ${score.losses}, 
-    Ties: ${score.ties}
-  `;
+    score.losses++;
+
+  } else {
+
+    score.ties++;
+
+  }
+
+  localStorage.setItem('score', JSON.stringify(score));
+
+  updateScoreDisplay(playerMove, computerMove, result);
+
 }
 
+// =======================================
+// COMPUTER MOVE
+// =======================================
 
- // Function to reset the score And
- // Update the score display to reflect the reset score
- function resetScore() {
-   score = { wins: 0, losses: 0, ties: 0 };
-   localStorage.setItem('score', JSON.stringify(score));
-   updateScoreDisplay(); 
-   
- }
+function pickComputerMove() {
+
+  const randomNumber = Math.random();
+
+  if (randomNumber < 1 / 3) {
+
+    return 'Rock';
+
+  } else if (randomNumber < 2 / 3) {
+
+    return 'Paper';
+
+  } else {
+
+    return 'Scissors';
+
+  }
+
+}
+
+// =======================================
+// GAME LOGIC
+// =======================================
+
+function getResult(playerMove, computerMove) {
+
+  if (playerMove === computerMove) {
+    return 'Tie';
+  }
+
+  if (
+    (playerMove === 'Rock' && computerMove === 'Scissors') ||
+    (playerMove === 'Paper' && computerMove === 'Rock') ||
+    (playerMove === 'Scissors' && computerMove === 'Paper')
+  ) {
+
+    return 'You Win';
+
+  }
+
+  return 'You lose';
+
+}
+
+// =======================================
+// UPDATE UI
+// =======================================
+
+function updateScoreDisplay(playerMove = '', computerMove = '', result = '') {
+
+  // Score cards
+  document.querySelector('.js-wins').textContent = score.wins;
+  document.querySelector('.js-losses').textContent = score.losses;
+  document.querySelector('.js-ties').textContent = score.ties;
+
+  // Result card
+  const resultContainer = document.querySelector('.js-points');
+
+  if (playerMove && computerMove) {
+
+    let resultClass = '';
+    let resultTitle = '';
+
+    if (result === 'You Win') {
+      resultClass = 'win-text';
+      resultTitle = 'You Win!';
+    } else if (result === 'You lose') {
+      resultClass = 'lose-text';
+      resultTitle = 'You Lost';
+    } else {
+      resultClass = 'tie-text';
+      resultTitle = "It's a Tie";
+    }
+
+    resultContainer.innerHTML = `
+
+      <div class="match-result ${resultClass}">
+          ${resultTitle}
+      </div>
+
+      <div class="battle">
+
+          <div class="player-choice">
+
+              <h4>You</h4>
+
+              <img
+                src="gallery/${playerMove.toLowerCase()}.png"
+                class="battle-icon"
+              >
+
+          </div>
+
+          <div class="vs">VS</div>
+
+          <div class="player-choice">
+
+              <h4>Computer</h4>
+
+              <img
+                src="gallery/${computerMove.toLowerCase()}.png"
+                class="battle-icon"
+              >
+
+          </div>
+
+      </div>
+
+    `;
+
+  } else {
+
+    resultContainer.innerHTML = `
+
+    `;
+
+  }
+
+}
+
+// =======================================
+// RESET SCORE
+// =======================================
+
+function resetScore() {
+
+  score = {
+
+    wins: 0,
+    losses: 0,
+    ties: 0
+
+  };
+
+  localStorage.setItem('score', JSON.stringify(score));
+
+  updateScoreDisplay();
+
+}
+
+const modal = document.getElementById('intro-modal');
+const modalOk = document.getElementById('intro-ok');
+modalOk.addEventListener('click', () => {
+  modal.classList.add('hidden');
+});

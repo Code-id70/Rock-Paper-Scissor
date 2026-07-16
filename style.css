@@ -1,62 +1,338 @@
+/* ---------------- BODY ---------------- */
+
 body{
-  font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  background-color:darkslateblue;
-  color: white;
-  text-transform: uppercase;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background:#0f172a;
+    color:#f8fafc;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    margin:0;
 }
+
+/* ---------------- TITLE ---------------- */
 
 .gamename{
-  font-size: 29px;
-  font-weight: bold;
-  text-transform: uppercase;
-  text-shadow: 
-    1px 1px 0 #000,  
-    2px 2px 0 #444,  
-    3px 3px 0 #666,  
-    4px 4px 0 #888,  
-    5px 5px 0 #aaa;
+    font-size:2.3rem;
+    font-weight:800;
+    text-align:center;
+    margin-bottom:10px;
+    letter-spacing:1px;
+    color:white;
 }
-.gamename::after{
-  color: #ccc;
-  transform: scale(1.1);
+
+.subtitle{
+    color:#94a3b8;
+    margin-bottom:35px;
+    font-size:15px;
 }
-.play-icon{
-  height: 70px;
-  width: auto;
-  cursor: pointer;
+
+/* ---------------- GAME CONTAINER ---------------- */
+
+.game-container{
+    width:90%;
+    max-width:700px;
+
+    background:rgba(30,41,59,.75);
+
+    backdrop-filter:blur(14px);
+
+    border:1px solid rgba(255,255,255,.08);
+
+    border-radius:24px;
+
+    padding:35px;
+
+    box-shadow:
+        0 10px 30px rgba(0,0,0,.35);
 }
+
+/* ---------------- BUTTONS ---------------- */
 
 .play-button{
-  background-color: transparent;
-  border-radius: 50%;
-  border: 2px solid gold;
-  width: 100px;
-  height:110px;
-  margin-right: 13px;
-  transition: 0.3s;
-  margin-bottom: 30px;
-}
-.play-button:hover{
-  background-color: rgba(128, 128, 128, 0.39);
+
+    width:80px;
+    height:80px;
+
+    border-radius:22px;
+
+    border:1px solid rgba(255,255,255,.08);
+
+    background:#1e293b;
+
+    cursor:pointer;
+
+    transition:.3s ease;
+
+    margin:10px;
 }
 
-.results{
-  font-size: 25px;
-  font-weight: bold;
-  margin-top: 40px;
+.play-button:hover{
+
+    transform:translateY(-8px);
+
+    border-color:#3b82f6;
+
+    box-shadow:
+        0 12px 25px rgba(59,130,246,.25);
+
+    background:#263548;
 }
+
+.play-button:active{
+
+    transform:scale(.95);
+}
+
+.play-icon{
+
+    width:60px;
+
+    height:60px;
+}
+
+/* ---------------- RESULT ---------------- */
+
+.results{
+
+    text-align:center;
+
+    font-size:28px;
+
+    font-weight:700;
+
+    margin:30px 0;
+
+    color:#10b981;
+}
+
+/* ---------------- SCORE ---------------- */
+
+.score{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    gap:15px;
+
+    margin:30px 0;
+}
+
+.score-card{
+
+    flex:1;
+
+    background:#1e293b;
+
+    border-radius:18px;
+
+    padding:18px;
+
+    text-align:center;
+}
+
+.score-card h4{
+
+    color:#94a3b8;
+
+    font-size:13px;
+
+    margin-bottom:10px;
+
+    text-transform:uppercase;
+}
+
+.score-card span{
+
+    font-size:30px;
+
+    font-weight:bold;
+}
+
+.win{
+
+    color:#22c55e;
+}
+
+.loss{
+
+    color:#ef4444;
+}
+
+.tie{
+
+    color:#fbbf24;
+}
+
+/* ---------------- ACTION BUTTONS ---------------- */
+
 .reset-score,
 .auto-play{
-  background-color: gold;
+
+    width:100%;
+
+    padding:15px;
+
+    margin-top:15px;
+
+    border:none;
+
+    border-radius:15px;
+
+    cursor:pointer;
+
+    font-size:16px;
+
+    font-weight:600;
+
+    transition:.3s;
+}
+
+.auto-play{
+
+    background:#2563eb;
+
+    color:white;
+}
+
+.auto-play:hover{
+
+    background:#1d4ed8;
+}
+
+.reset-score{
+
+    background:transparent;
+
+    color:#ef4444;
+
+    border:2px solid rgba(239,68,68,.4);
+}
+
+.reset-score:hover{
+
+    background:rgba(239,68,68,.1);
+}
+
+.modal-overlay{
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+.modal-box{
+  background: #1e293b;
+  border: 2px solid #2563eb;
+  padding: 24px;
+  max-width: 380px;
+  width: 60%;
+  text-align: center;
+  color: #f8fafc;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  border-radius: 18px;
+}
+.modal-box p{
+  font-size: 20px;
+  margin-bottom: 18px;
+}
+.modal-ok{
+  background:#2563eb;
   border: none;
   color: white;
   font-size: 18px;
-  padding: 10px 17px;
+  padding: 10px 24px;
   cursor: pointer;
-  transition: 0.3s ease-in-out;
+  transition: .3s;
+  border-radius: 10px;
+}
+.modal-ok:hover{
+  background:#1d4ed8;
+}
+.hidden{
+  display: none !important;
+}
+.battle{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-top:25px;
 }
 
-.reset-score:hover,
-.auto-play:hover{
-  background-color: rgb(122, 110, 42);
+.player-choice{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+}
+
+.player-choice h4{
+    color:#94a3b8;
+    margin-bottom:15px;
+    font-size:14px;
+}
+
+.battle-icon{
+    width:80px;
+    transition:.3s;
+}
+
+.battle-icon:hover{
+    transform:scale(1.1);
+}
+
+.vs{
+    font-size:30px;
+    font-weight:bold;
+    color:#64748b;
+}
+
+.match-result{
+    text-align:center;
+    font-size:28px;
+    font-weight:bold;
+    margin-bottom:30px;
+}
+
+.win-text{
+    color:#22c55e;
+}
+
+.lose-text{
+    color:#ef4444;
+}
+
+.tie-text{
+    color:#fbbf24;
+}
+
+.waiting{
+    text-align:center;
+    color:#94a3b8;
+    font-size:18px;
+    padding:30px;
+}
+
+.is-playing{
+    animation:pulse 1.5s infinite;
+}
+
+@keyframes pulse{
+
+0%{
+transform:scale(1);
+}
+
+50%{
+transform:scale(1.04);
+}
+
+100%{
+transform:scale(1);
+}
+
 }
