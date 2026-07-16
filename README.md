@@ -23,7 +23,6 @@ Built With:
 -> JavaScript (ES6)
 
 Preview:
-
 (Add a screenshot of the game here.)
 
 How to Play:
